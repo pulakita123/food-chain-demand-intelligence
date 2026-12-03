@@ -19,7 +19,7 @@ I used MySQL for the relational data analysis and Power BI to present the result
 | Product catalogue | 32 pizza types and 96 size/product combinations |
 | Deliverables | 13 SQL analyses, Power BI dashboard, project report |
 
-The current dashboard displays approximately **$817.86K revenue**, **50K pizzas sold**, **21K orders** and an **average order value of $38.31**. The 50K and 21K values are rounded dashboard displays. Exact totals should be checked by running the SQL and validation script included in this repository.
+Independent recalculation from the four CSV files confirms **21,350 distinct orders**, **49,574 pizzas sold**, **$817,860.05 in revenue** and an **average order value of $38.31**. The source contains 48,620 order-detail rows, 96 size/product combinations and 32 pizza types. These are CSV-derived figures; refresh the PBIX and compare its KPI cards with them before treating the dashboard itself as validated.
 
 ## The business problem
 
