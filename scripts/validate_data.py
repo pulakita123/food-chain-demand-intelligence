@@ -64,6 +64,7 @@ def main():
     price_map = {r["pizza_id"].strip(): Decimal(r["price"]) for r in pizzas}
     quantity_total, revenue = 0, Decimal("0")
     invalid_quantities = 0
+    invalid_prices = sum(1 for price in price_map.values() if price <= 0)
     for row in details:
         qty = int(row["quantity"])
         if qty <= 0:
@@ -97,6 +98,7 @@ def main():
     print("Orphan pizza references: {}".format(orphan_pizzas))
     print("Orphan pizza-type references: {}".format(orphan_types))
     print("Non-positive quantity rows: {}".format(invalid_quantities))
+    print("Non-positive product prices: {}".format(invalid_prices))
 
     print("\nRECALCULATED KPIs")
     print("Orders: {:,}".format(order_count))
@@ -114,6 +116,8 @@ def main():
         problems.append("orphan foreign-key references were found")
     if invalid_quantities:
         problems.append("non-positive quantities were found")
+    if invalid_prices:
+        problems.append("non-positive product prices were found")
 
     if problems:
         print("\nVALIDATION: REVIEW REQUIRED")
